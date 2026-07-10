@@ -14,18 +14,11 @@
 <h2>Opening GaadiFrame...</h2>
 <p>If the app does not open automatically, tap below.</p>
 <a id="store" href="https://play.google.com/store/apps/details?id=com.gaadiframe.app">Open GaadiFrame</a>
+<script src="redirect.js"></script>
 <script>
 (function(){
-  var p = new URLSearchParams(location.search);
-  var screen = (p.get('s') || 'open').replace(/[^a-z0-9_-]/gi, '');
-  var source = (p.get('src') || p.get('utm_source') || 'wa').replace(/[^a-z0-9_-]/gi, '');
-  var campaign = (p.get('c') || p.get('utm_campaign') || '').replace(/[^a-z0-9_-]/gi, '');
   var store = 'https://play.google.com/store/apps/details?id=com.gaadiframe.app';
-  var deep = 'gaadiframe://' + screen;
-  var query = [];
-  if (source) query.push('src=' + encodeURIComponent(source));
-  if (campaign) query.push('c=' + encodeURIComponent(campaign));
-  if (query.length) deep += '?' + query.join('&');
+  var deep = GaadiFrameRedirect.buildDeepLink(location.search);
   document.getElementById('store').href = store;
   var t = setTimeout(function(){ location.href = store; }, 1500);
   window.addEventListener('pagehide', function(){ clearTimeout(t); });
